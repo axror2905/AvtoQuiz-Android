@@ -38,7 +38,7 @@ jobs:
 
       - name: APK yig'ish
         working-directory: mobile
-        run: buildozer android debug
+        run: yes | buildozer android debug
 
       - name: APK saqlash
         uses: actions/upload-artifact@v4
