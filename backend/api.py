@@ -24,7 +24,7 @@ def db():
 
 class LoginIn(BaseModel):
     telegram_id: int = Field(gt=0)
-    code: str = Field(min_length=6, max_length=6, regex=r'^\d{6}$')
+    code: str = Field(min_length=6, max_length=6, pattern=r'^\d{6}$')
 @app.on_event('startup')
 def startup():
     with db() as con:

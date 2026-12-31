@@ -8,7 +8,9 @@ from kivy.uix.textinput import TextInput
 from kivy.uix.scrollview import ScrollView
 from kivy.uix.popup import Popup
 
-API_URL = os.getenv('AVTOQUIZ_API_URL', 'http://127.0.0.1:8000')
+from config import API_URL as BUILD_API_URL
+
+API_URL = os.getenv('AVTOQUIZ_API_URL') or BUILD_API_URL or 'http://127.0.0.1:8000'
 
 class AvtoQuizApp(App):
     def build(self):
