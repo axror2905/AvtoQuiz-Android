@@ -8,6 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
+
     steps:
       - name: Kodlarni olish
         uses: actions/checkout@v4
@@ -23,13 +24,20 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Android paketlarini o'rnatish
+      - name: Android SDK o'rnatish
+        uses: android-actions/setup-android@v3
+
+      - name: SDK litsenziyasini qabul qilish
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Linux paketlari
         run: |
           sudo apt-get update
           sudo apt-get install -y git zip unzip build-essential \
             libffi-dev libssl-dev zlib1g-dev libncurses5-dev \
-            libncursesw5-dev libtinfo5 cmake autoconf libtool \
-            pkg-config
+            libncursesw5-dev cmake autoconf libtool pkg-config
 
       - name: Buildozer o'rnatish
         run: |
@@ -38,9 +46,7 @@ jobs:
 
       - name: APK yig'ish
         working-directory: mobile
-        run: |
-          set +o pipefail
-          yes | buildozer android debug
+        run: buildozer android debug
 
       - name: APK saqlash
         uses: actions/upload-artifact@v4
