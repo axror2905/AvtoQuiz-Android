@@ -74,7 +74,7 @@ jobs:
           else:
               print("::warning::AVTOQUIZ_API_URL berilmagan: APK yig'iladi, lekin serverga ulanmaydi.")
           PY
-          python -m py_compile mobile/main.py mobile/config.py
+          python -m py_compile mobile/*.py
 
       - name: APK yig'ish
         working-directory: mobile
