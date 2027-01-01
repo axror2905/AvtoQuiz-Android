@@ -62,19 +62,16 @@ jobs:
           } >> "$HOME/.gradle/gradle.properties"
 
       - name: Sozlamalarni tayyorlash
-        env:
-          API_URL: ${{ vars.AVTOQUIZ_API_URL }}
         run: |
           sed -i "/^\[app\]/a android.sdk_path = $SDK_DIR\nandroid.skip_update = True" mobile/buildozer.spec
-          python - <<'PY'
-          import os, pathlib
-          url = os.environ.get("API_URL", "").strip().rstrip("/")
-          if url:
-              pathlib.Path("mobile/config.py").write_text(f"API_URL = {url!r}\n")
-          else:
-              print("::warning::AVTOQUIZ_API_URL berilmagan: APK yig'iladi, lekin serverga ulanmaydi.")
-          PY
           python -m py_compile mobile/*.py
+
+      # Imzo kaliti saqlanadi: yangi APK eskisining ustiga o'rnatiladi, testlar o'chmaydi
+      - name: Imzo kaliti
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: avtoquiz-debug-keystore-v1
 
       - name: APK yig'ish
         working-directory: mobile

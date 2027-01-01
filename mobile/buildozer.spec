@@ -5,16 +5,14 @@ package.domain = uz.avtoquiz
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas
 source.exclude_dirs = bin,.buildozer
-version = 0.2.0
+version = 1.0.0
 
 # Versiyalar qat'iy belgilangan: aks holda yangi, mos kelmaydigan relizlar olinadi.
-# charset-normalizer 2.x sof Python (Android'da ishlamaydigan .so yo'q).
-requirements = python3,kivy==2.3.0,openssl,requests==2.32.3,urllib3==2.2.3,idna==3.10,charset-normalizer==2.1.1,certifi
+requirements = python3,kivy==2.3.0,pypdf==5.1.0
 
 orientation = portrait
 fullscreen = 0
 
-android.permissions = INTERNET
 android.api = 35
 android.minapi = 23
 android.ndk = 25b
