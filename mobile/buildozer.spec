@@ -5,7 +5,7 @@ package.domain = uz.avtoquiz
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas
 source.exclude_dirs = bin,.buildozer
-version = 0.1.1
+version = 0.2.0
 
 # Versiyalar qat'iy belgilangan: aks holda yangi, mos kelmaydigan relizlar olinadi.
 # charset-normalizer 2.x sof Python (Android'da ishlamaydigan .so yo'q).
