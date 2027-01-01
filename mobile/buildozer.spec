@@ -5,7 +5,10 @@ package.domain = uz.avtoquiz
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas
 source.exclude_dirs = bin,.buildozer
-version = 1.0.0
+version = 1.1.0
+icon.filename = %(source.dir)s/assets/icon.png
+presplash.filename = %(source.dir)s/assets/robot.png
+android.presplash_color = #06142E
 
 # Versiyalar qat'iy belgilangan: aks holda yangi, mos kelmaydigan relizlar olinadi.
 requirements = python3,kivy==2.3.0,pypdf==5.1.0
