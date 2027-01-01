@@ -26,15 +26,15 @@ class AvtoQuizApp(App):
         self.root_box.clear_widgets()
         self.root_box.add_widget(Label(text='AVTO QUIZ', font_size='28sp', bold=True, size_hint_y=None, height=dp(65)))
         self.root_box.add_widget(Label(text='Telegram botga /appcode yuboring. Telegram ID va 6 xonali kodni kiriting.', size_hint_y=None, height=dp(75)))
-        self.uid = TextInput(hint_text='Telegram ID', multiline=False, input_filter='int', size_hint_y=None, height=dp(48))
+        self.uid_input = TextInput(hint_text='Telegram ID', multiline=False, input_filter='int', size_hint_y=None, height=dp(48))
         self.code = TextInput(hint_text='6 xonali kod', multiline=False, input_filter='int', size_hint_y=None, height=dp(48))
-        self.root_box.add_widget(self.uid); self.root_box.add_widget(self.code)
+        self.root_box.add_widget(self.uid_input); self.root_box.add_widget(self.code)
         b=Button(text='Kirish', size_hint_y=None, height=dp(52)); b.bind(on_release=lambda *_: self.login()); self.root_box.add_widget(b)
         self.root_box.add_widget(Label(text='Avval Telegram botdagi /appcode buyrug‘idan kod oling.', size_hint_y=None, height=dp(50)))
 
     def login(self):
         try:
-            r=requests.post(API_URL+'/auth/login',json={'telegram_id':int(self.uid.text),'code':self.code.text},timeout=15)
+            r=requests.post(API_URL+'/auth/login',json={'telegram_id':int(self.uid_input.text),'code':self.code.text},timeout=15)
             r.raise_for_status(); self.token=r.json()['token']; self.show_home()
         except Exception as e: self.notice(f'Kirish amalga oshmadi: {e}')
 
